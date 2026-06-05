@@ -1,7 +1,7 @@
 
-  # Responsive Landing Page Design
+  # WT-Landing Page
 
-  This is a code bundle for Responsive Landing Page Design. The original project is available at https://www.figma.com/design/YS0PlNO8joiliUNYRP2ZaS/Responsive-Landing-Page-Design.
+  This is a code bundle for WT-Landing Page. The original project is available at https://www.figma.com/design/YS0PlNO8joiliUNYRP2ZaS/WT-Landing-Page.
 
   ## Running the code
 

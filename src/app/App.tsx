@@ -1,14 +1,20 @@
 import { useState, useEffect, useRef } from "react";
 import grainBankThumb from "@/imports/Screenshot_2026-06-05_at_3.18.25_PM.png";
+import imgCareerCognizance from "@/imports/Career_Cognizance.png";
+import imgSomHealthcare from "@/imports/som_healthcare.png";
+import imgHanddy from "@/imports/Screenshot_2026-06-05_at_11.56.53_PM.png";
+import imgMzxFitness from "@/imports/mzxfitness.png";
+import imgMetalPe from "@/imports/metalpe.png";
 import {
   RouterProvider, createBrowserRouter, Outlet,
   Link, useNavigate, useLocation, useOutletContext,
 } from "react-router";
 import {
-  Sun, Moon, ArrowRight, Play, ChevronDown,
+  ArrowRight, Play, ChevronDown,
   Check, Clock, Layout, Target, BarChart3,
   Smartphone, Palette, TrendingUp, Award,
   Menu, X, Zap,
+  FileText, PenTool, Code2, Eye, Send,
 } from "lucide-react";
 
 /* ─── Constants ─────────────────────────────────────────────────── */
@@ -30,33 +36,68 @@ const services = [
 
 const caseStudies = [
   {
-    client: "FreshCart", category: "E-Commerce", result: "3.8× Conversion Rate",
-    detail: "Redesigned their product landing page with a sharper above-fold and social proof stack. Revenue jumped 287% in the first 30 days.",
-    image: "1556742049-0cfed4f6a45d", badge: "#4ade80",
+    client: "Career Cognizance",
+    category: "Career Consulting",
+    tag: "Framer · Landing Page",
+    detail: "Built a sharp, conversion-focused landing page for this career consultation firm. Clean hierarchy, strong CTAs, and a mobile-first layout that communicates trust immediately.",
+    localImage: imgCareerCognizance,
+    badge: "#a3e635",
+    url: "https://brown-path-975157.framer.app/",
   },
   {
-    client: "Stackly SaaS", category: "B2B Software", result: "+280% Sign-Ups",
-    detail: "Rebuilt their free trial page with a tighter value proposition and a benefit-led pricing section. Trial-to-paid jumped 41%.",
-    image: "1551288049-bebda4e38f71", badge: "#60a5fa",
+    client: "Som Healthcare",
+    category: "Healthcare",
+    tag: "Full Website · Multi-page",
+    detail: "End-to-end website for Som Healthcare — department listings, doctor profiles, appointment flow, and a patient-first design optimised for local search and trust.",
+    localImage: imgSomHealthcare,
+    badge: "#60a5fa",
+    url: "https://somhealthcare.in/",
+  },
+  {
+    client: "Handdy",
+    category: "SaaS · B2B",
+    tag: "Product Landing Page",
+    detail: "Landing page for Handdy's employee monitoring & time tracking platform — clear feature hierarchy, trust signals, and a trial CTA flow built to convert free-plan signups.",
+    localImage: imgHanddy,
+    badge: "#fb923c",
+    url: "https://www.handdy.com",
+  },
+  {
+    client: "MZX Fitness",
+    category: "Health & Wellness",
+    tag: "Webinar Landing Page",
+    detail: "Dark, high-impact landing page for MZX Fitness's ergonomics & posture webinar — bold typography, video thumbnail, and a single-focus CTA that drives free registrations.",
+    localImage: imgMzxFitness,
+    badge: "#f472b6",
+    url: "https://mzxfitness.vercel.app",
+  },
+  {
+    client: "MetalPe",
+    category: "Fintech · B2B",
+    tag: "Product Landing Page",
+    detail: "Landing page for MetalPe's B2B gold & silver marketplace — live price tickers, app download CTA, and a supply-chain pitch built to convert precious metal traders.",
+    localImage: imgMetalPe,
+    badge: "#fbbf24",
+    url: "https://metalpe.vercel.app/",
   },
 ];
 
 const testimonials = [
   {
     type: "video" as const,
-    name: "Priya Sharma",
-    role: "Founder, FreshCart",
-    avatar: "1494790108377-be9c29b29330",
+    name: "Anitha",
+    role: "Client, Career Cognizance",
+    avatar: "1573497019707-1c04de26e58c",
     thumb: "1556742049-0cfed4f6a45d",
     dur: "1:42",
-    quote: "We went from 1.2% to 6.8% conversion rate in the first week. The page We Think built didn't just look great — it actually sold.",
+    quote: "We went from 1.2% to 6.8% conversion rate in the first week. The page WeThink built didn't just look great — it actually sold.",
   },
   {
     type: "youtube" as const,
     youtubeId: "98BjStRfwGs",
-    name: "On Road Mobile App",
-    role: "UI/UX Design Client",
-    avatar: "1557862921-37829c790f19",
+    name: "Deepak Kumar",
+    role: "Client, On Road Mobile App",
+    avatar: "1583071299210-c6c113f4ac91",
     quote: "Extremely clean execution — they understood the on-road user experience from day one and delivered beyond expectations.",
   },
   {
@@ -195,7 +236,7 @@ function SectionLink({ id, children, className, style, onClick }: {
 }
 
 /* ─── Header ────────────────────────────────────────────────────── */
-function Header({ isDark, setIsDark }: ThemeCtx) {
+function Header(_: ThemeCtx) {
   const [menuOpen, setMenuOpen] = useState(false);
   const close = () => setMenuOpen(false);
 
@@ -207,41 +248,34 @@ function Header({ isDark, setIsDark }: ThemeCtx) {
   ] as const;
 
   return (
-    <header className="fixed top-0 inset-x-0 z-50 border-b border-border backdrop-blur-md bg-background/80">
+    <header className="fixed top-0 inset-x-0 z-50 border-b border-white/10" style={{ backgroundColor: "#1a1a1a" }}>
       <div className="max-w-7xl mx-auto px-5 h-16 flex items-center justify-between">
-        <Link to="/" className="font-display text-[1.6rem] font-black tracking-tight leading-none">
+        <Link to="/" className="font-display text-[1.6rem] font-black tracking-tight leading-none text-white">
           We <span style={{ color: YELLOW }}>Think</span>
         </Link>
 
         <nav className="hidden md:flex items-center gap-8 text-sm font-medium">
-          <Link to="/" className="text-muted-foreground hover:text-foreground transition-colors">Home</Link>
+          <Link to="/" className="transition-colors text-white/55 hover:text-white">Home</Link>
           {sectionNav.map(([label, id]) => (
-            <SectionLink key={id} id={id} className="text-muted-foreground hover:text-foreground transition-colors">
+            <SectionLink key={id} id={id} className="transition-colors text-white/55 hover:text-white">
               {label}
             </SectionLink>
           ))}
-          <Link to="/about" className="text-muted-foreground hover:text-foreground transition-colors">About</Link>
+          <Link to="/about" className="transition-colors text-white/55 hover:text-white">About</Link>
         </nav>
 
         <div className="flex items-center gap-2">
-          <button
-            onClick={() => setIsDark(!isDark)}
-            className="w-9 h-9 rounded-full border border-border flex items-center justify-center hover:bg-muted transition-colors"
-            aria-label="Toggle theme"
-          >
-            {isDark ? <Sun size={15} /> : <Moon size={15} />}
-          </button>
           <SectionLink id="cta" className="hidden md:inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-bold text-[#080808] transition-transform hover:scale-105" style={{ backgroundColor: YELLOW }}>
             Get Started <ArrowRight size={13} />
           </SectionLink>
-          <button className="md:hidden w-9 h-9 flex items-center justify-center" onClick={() => setMenuOpen(!menuOpen)}>
+          <button className="md:hidden w-9 h-9 flex items-center justify-center text-white" onClick={() => setMenuOpen(!menuOpen)}>
             {menuOpen ? <X size={18} /> : <Menu size={18} />}
           </button>
         </div>
       </div>
 
       {menuOpen && (
-        <div className="md:hidden border-t border-border bg-background/95 backdrop-blur-md px-5 py-4 flex flex-col gap-4">
+        <div className="md:hidden border-t border-white/10 px-5 py-4 flex flex-col gap-4" style={{ backgroundColor: "#1a1a1a" }}>
           <Link to="/" onClick={close} className="text-sm font-medium">Home</Link>
           {sectionNav.map(([label, id]) => (
             <SectionLink key={id} id={id} onClick={close} className="text-sm font-medium">{label}</SectionLink>
@@ -304,7 +338,7 @@ function Footer() {
         </div>
 
         <div className="pt-6 border-t border-border flex flex-col md:flex-row items-center justify-between gap-4 text-[11px] text-muted-foreground font-mono">
-          <p>© 2026 We Think. All rights reserved.</p>
+          <p>© 2026 WeThink. All rights reserved.</p>
           <div className="flex gap-6">
             {["Privacy", "Terms", "Refund Policy"].map(l => (
               <a key={l} href="#" className="hover:text-foreground transition-colors">{l}</a>
@@ -352,6 +386,10 @@ function Root() {
           0%,100% { box-shadow: 0 0 40px rgba(255,233,90,0.15), 0 0 120px rgba(255,233,90,0.04); }
           50%     { box-shadow: 0 0 80px rgba(255,233,90,0.30), 0 0 180px rgba(255,233,90,0.10); }
         }
+        @keyframes marquee {
+          0%   { transform: translateX(0); }
+          100% { transform: translateX(-50%); }
+        }
         .anim-grid  { animation: gridDrift 9s linear infinite; }
         .ring-a { animation: ringPulse  7s ease-in-out infinite; }
         .ring-b { animation: ringPulse2 7s 1.8s ease-in-out infinite; }
@@ -388,128 +426,58 @@ function HomePage() {
   return (
     <>
       {/* ─── HERO ────────────────────────────────────────────────────── */}
-      <section className="relative min-h-screen flex items-center pt-16 overflow-hidden bg-background">
-        <div className="absolute inset-0 pointer-events-none select-none overflow-hidden">
-          <div className="absolute inset-0" style={{
-            background: isDark
-              ? `radial-gradient(ellipse 62% 72% at 5% 58%, rgba(255,233,90,0.17) 0%, transparent 55%),
-                 radial-gradient(ellipse 52% 62% at 93% 6%,  rgba(24,20,59,0.98)   0%, transparent 52%),
-                 radial-gradient(ellipse 38% 45% at 50% 108%, rgba(24,20,59,0.45)  0%, transparent 60%)`
-              : `radial-gradient(ellipse 60% 68% at 5% 58%, rgba(255,233,90,0.22) 0%, transparent 52%),
-                 radial-gradient(ellipse 48% 58% at 93% 6%,  rgba(24,20,59,0.07)  0%, transparent 48%),
-                 radial-gradient(ellipse 35% 42% at 50% 105%, rgba(24,20,59,0.04) 0%, transparent 58%)`,
-          }} />
-
-          <div className="absolute inset-0 anim-grid" style={{
-            backgroundImage: `
-              linear-gradient(${isDark ? "rgba(255,255,255,0.055)" : "rgba(0,0,0,0.045)"} 1px, transparent 1px),
-              linear-gradient(90deg, ${isDark ? "rgba(255,255,255,0.055)" : "rgba(0,0,0,0.045)"} 1px, transparent 1px)
-            `,
-            backgroundSize: "72px 72px",
-          }} />
-
-          <div className="absolute inset-0" style={{
-            backgroundImage: `repeating-linear-gradient(
-              -52deg, transparent, transparent 52px,
-              ${isDark ? "rgba(255,233,90,0.025)" : "rgba(24,20,59,0.028)"} 52px,
-              ${isDark ? "rgba(255,233,90,0.025)" : "rgba(24,20,59,0.028)"} 53px
-            )`,
-          }} />
-
-          <ParticleCanvas isDark={isDark} />
-
-          <div className="blob-drift absolute rounded-full" style={{
-            left: "-100px", top: "38%",
-            width: "420px", height: "420px",
-            background: `radial-gradient(circle at 55% 45%, rgba(255,233,90,${isDark ? 0.24 : 0.20}) 0%, transparent 60%)`,
-            filter: "blur(50px)",
-          }} />
-
-          {([
-            { size: 300, cls: "ring-a", dkOp: 0.20, ltOp: 0.14 },
-            { size: 500, cls: "ring-b", dkOp: 0.12, ltOp: 0.08 },
-            { size: 700, cls: "ring-c", dkOp: 0.07, ltOp: 0.05 },
-            { size: 900, cls: "",       dkOp: 0.04, ltOp: 0.03 },
-          ] as const).map(({ size, cls, dkOp, ltOp }, i) => (
-            <div key={i} className={cls || undefined} style={{
-              position: "absolute", left: "64%", top: "50%",
-              width: size, height: size,
-              transform: "translate(-50%,-50%)",
-              borderRadius: "50%",
-              border: `1px solid ${isDark ? `rgba(255,233,90,${dkOp})` : `rgba(24,20,59,${ltOp})`}`,
-            }} />
-          ))}
-
-          <svg style={{ position: "absolute", width: 0, height: 0 }}>
-            <filter id="grain">
-              <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="4" stitchTiles="stitch" />
-              <feColorMatrix type="saturate" values="0" />
-            </filter>
-          </svg>
-          <div style={{ position: "absolute", inset: 0, filter: "url(#grain)", opacity: isDark ? 0.08 : 0.04, mixBlendMode: "overlay" }} />
-
-          <div className="absolute bottom-0 left-0 right-0 h-28" style={{
-            background: isDark
-              ? "linear-gradient(to bottom, transparent, rgba(8,8,8,0.65))"
-              : "linear-gradient(to bottom, transparent, rgba(250,250,250,0.65))",
-          }} />
-        </div>
+      <section className="relative min-h-screen flex items-center pt-16 overflow-hidden" style={{ backgroundColor: "#1a1a1a" }}>
 
         <div className="relative z-10 max-w-7xl mx-auto px-5 py-24 grid grid-cols-1 lg:grid-cols-2 gap-14 items-center w-full">
           <div>
             <div className="fade-up inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-mono font-semibold mb-6 uppercase tracking-wider"
               style={{
-                border:          `1px solid ${isDark ? "rgba(255,233,90,0.28)" : "rgba(24,20,59,0.20)"}`,
-                backgroundColor:  isDark ? "rgba(255,233,90,0.07)" : "rgba(24,20,59,0.05)",
-                color:            isDark ? "rgba(255,255,255,0.6)"  : "rgba(24,20,59,0.75)",
+                border:          "1px solid rgba(255,233,90,0.25)",
+                backgroundColor: "rgba(255,233,90,0.08)",
+                color:           "rgba(255,255,255,0.65)",
               }}>
               <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ backgroundColor: YELLOW }} />
               24-Hour Delivery · Slots Open
             </div>
 
-            <h1 className="fade-up-d1 font-display font-black leading-none tracking-tighter mb-5 text-[clamp(2.6rem,6.5vw,5rem)] uppercase text-foreground">
+            <h1 className="fade-up-d1 font-display font-black leading-none tracking-tighter mb-5 text-[clamp(2.6rem,6.5vw,5rem)] uppercase text-white">
               Your Landing<br />
               Page In<br />
               <span
                 className="inline-block -skew-x-2 px-3 py-0.5 mt-1 italic"
-                style={{
-                  background: YELLOW,
-                  color: DARK,
-                  borderRadius: "4px",
-                  boxShadow: isDark ? `0 0 48px rgba(255,233,90,0.45)` : "none",
-                }}
+                style={{ background: YELLOW, color: DARK, borderRadius: "4px", boxShadow: `0 0 48px rgba(255,233,90,0.40)` }}
               >24 Hours.</span><br />
               Guaranteed.
             </h1>
 
-            <p className="fade-up-d2 text-base lg:text-lg text-muted-foreground max-w-md mb-8 leading-relaxed">
-              We Think builds high-conversion landing pages that turn visitors into customers — fast, focused, and engineered around your offer.
+            <p className="fade-up-d2 text-base lg:text-lg max-w-md mb-8 leading-relaxed" style={{ color: "rgba(255,255,255,0.50)" }}>
+              WeThink builds high-conversion landing pages that turn visitors into customers — fast, focused, and engineered around your offer.
             </p>
 
             <div className="fade-up-d2 mb-8">
-              <div className="inline-flex items-stretch rounded-full overflow-hidden border border-border text-sm" style={{ backdropFilter: "blur(8px)" }}>
-                <div className="flex items-center px-3.5 py-2 text-[10px] font-mono font-black uppercase tracking-widest" style={{ backgroundColor: NAVY, color: YELLOW }}>
-                  Limited Time
+              <div className="inline-flex overflow-hidden rounded-xl" style={{ border: "1px solid rgba(255,255,255,0.10)" }}>
+                {/* Left — discount stamp */}
+                <div className="flex flex-col items-center justify-center px-5 py-3.5 shrink-0" style={{ backgroundColor: YELLOW }}>
+                  <span className="font-display font-black text-[2rem] leading-none" style={{ color: DARK }}>67%</span>
+                  <span className="text-[9px] font-black uppercase tracking-[0.15em]" style={{ color: DARK }}>OFF</span>
                 </div>
-                <div className="flex items-center px-4 py-2 font-black text-[1.05rem] leading-none text-foreground" style={{ backgroundColor: isDark ? "rgba(255,255,255,0.04)" : "rgba(0,0,0,0.02)" }}>
-                  ₹9,999
-                </div>
-                <div className="self-center w-px h-4 bg-border" />
-                <div className="flex items-center px-3 py-2 text-[11px] font-mono text-muted-foreground line-through" style={{ backgroundColor: isDark ? "rgba(255,255,255,0.04)" : "rgba(0,0,0,0.02)" }}>
-                  ₹29,999
-                </div>
-                <div className="self-center w-px h-4 bg-border" />
-                <div className="flex items-center px-3.5 py-2 text-[10px] font-bold font-mono text-green-500" style={{ backgroundColor: isDark ? "rgba(255,255,255,0.04)" : "rgba(0,0,0,0.02)" }}>
-                  −67%
+                {/* Right — price detail */}
+                <div className="flex flex-col justify-center px-5 py-3.5" style={{ backgroundColor: "rgba(255,255,255,0.05)" }}>
+                  <p className="text-[9px] font-mono uppercase tracking-widest mb-1.5" style={{ color: "rgba(255,255,255,0.38)" }}>Limited Time Offer</p>
+                  <p className="font-display font-black text-[1.6rem] leading-none text-white">₹9,999</p>
+                  <div className="flex items-center gap-2 mt-1.5">
+                    <span className="text-[11px] font-mono line-through" style={{ color: "rgba(255,255,255,0.32)" }}>₹29,999</span>
+                    <span className="text-[10px] font-mono font-bold text-green-400">Save ₹20,000</span>
+                  </div>
                 </div>
               </div>
             </div>
 
             <div className="fade-up-d3 flex flex-wrap gap-3 mb-10">
-              <SectionLink id="cta" className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-black text-[#080808] text-sm transition-all hover:scale-105 hover:brightness-110" style={{ backgroundColor: YELLOW, boxShadow: "0 4px 28px rgba(255,233,90,0.38)" }}>
+              <SectionLink id="cta" className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-black text-[#080808] text-sm transition-all hover:scale-105 hover:brightness-110" style={{ backgroundColor: YELLOW, boxShadow: "0 4px 32px rgba(255,233,90,0.45)" }}>
                 Start My Page Now <ArrowRight size={15} />
               </SectionLink>
-              <SectionLink id="case-studies" className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-bold text-sm border border-border hover:bg-muted transition-colors text-foreground">
+              <SectionLink id="case-studies" className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-bold text-sm transition-colors text-white" style={{ border: "1px solid rgba(255,255,255,0.18)", backgroundColor: "rgba(255,255,255,0.05)" }}>
                 See Our Work
               </SectionLink>
             </div>
@@ -518,30 +486,27 @@ function HomePage() {
           <div className="relative">
             <div className="card-glow absolute inset-[-14px] rounded-3xl" />
             <div className="relative rounded-2xl overflow-hidden"
-              style={{
-                backgroundColor: isDark ? "#0e0e0e" : "#f0f0ef",
-                border: `1px solid ${isDark ? "rgba(255,233,90,0.22)" : "rgba(24,20,59,0.14)"}`,
-              }}>
+              style={{ backgroundColor: "#141420", border: "1px solid rgba(255,233,90,0.18)" }}>
               <div className="absolute top-0 left-0 right-0 h-[2px] z-10"
                 style={{ background: `linear-gradient(90deg, transparent, ${YELLOW} 40%, ${YELLOW} 60%, transparent)` }} />
               <img
                 src="https://images.unsplash.com/photo-1758874383777-c978aeae4ef3?w=720&h=520&fit=crop&crop=faces,top&auto=format"
-                alt="We Think designer working on a high-converting landing page"
-                className="w-full h-auto block"
+                alt="WeThink designer working on a high-converting landing page"
+                className="w-full h-auto block opacity-90"
               />
               <div className="absolute top-4 right-4 flex items-center gap-1.5 px-3 py-1.5 rounded-full text-white text-[11px] font-bold"
-                style={{ backgroundColor: "rgba(8,8,8,0.72)", border: "1px solid rgba(255,255,255,0.1)", backdropFilter: "blur(8px)" }}>
+                style={{ backgroundColor: "rgba(8,8,8,0.80)", border: "1px solid rgba(255,255,255,0.10)", backdropFilter: "blur(8px)" }}>
                 <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
                 Live in 24 hrs
               </div>
             </div>
             <div className="absolute -bottom-5 -left-5 rounded-xl px-4 py-3 z-10"
               style={{
-                backgroundColor: isDark ? "rgba(8,8,8,0.92)" : "rgba(255,255,255,0.95)",
-                border: `1px solid ${isDark ? "rgba(255,233,90,0.28)" : "rgba(24,20,59,0.12)"}`,
-                backdropFilter: "blur(14px)", boxShadow: "0 8px 32px rgba(0,0,0,0.18)",
+                backgroundColor: "rgba(20,20,32,0.95)",
+                border: "1px solid rgba(255,233,90,0.22)",
+                backdropFilter: "blur(14px)", boxShadow: "0 8px 32px rgba(0,0,0,0.40)",
               }}>
-              <p className="text-[10px] text-muted-foreground mb-1 uppercase tracking-widest font-mono">Conversion Lift</p>
+              <p className="text-[10px] mb-1 uppercase tracking-widest font-mono" style={{ color: "rgba(255,255,255,0.40)" }}>Conversion Lift</p>
               <p className="font-display text-3xl font-black leading-none" style={{ color: YELLOW }}>+94%</p>
             </div>
             <div className="absolute -top-5 -right-5 rounded-xl px-4 py-3 z-10"
@@ -557,64 +522,135 @@ function HomePage() {
         </div>
       </section>
 
+      {/* ─── TRUSTED BY ──────────────────────────────────────────────── */}
+      <section className="py-10 border-y border-border overflow-hidden bg-background">
+        <div className="max-w-7xl mx-auto px-5 mb-6 text-center">
+          <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-muted-foreground">
+            Trusted by brands across India
+          </p>
+        </div>
+        <div className="relative">
+          {/* fade edges */}
+          <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-24 z-10" style={{ background: "linear-gradient(to right, var(--background), transparent)" }} />
+          <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-24 z-10" style={{ background: "linear-gradient(to left, var(--background), transparent)" }} />
+          {/* marquee track */}
+          <div className="flex" style={{ animation: "marquee 28s linear infinite" }}>
+            {[
+              { src: "https://wethink.co.in/handdy.png",             alt: "Handdy" },
+              { src: "https://wethink.co.in/ergos.jpg",              alt: "Ergos" },
+              { src: "https://wethink.co.in/salesgush.png",          alt: "SalesGush" },
+              { src: "https://wethink.co.in/fetchbig.png",           alt: "FetchBig" },
+              { src: "https://wethink.co.in/metal_pay.png",          alt: "Metal Pay" },
+              { src: "https://wethink.co.in/careercognizance.jpg",   alt: "Career Cognizance" },
+              { src: "https://wethink.co.in/adidhi.jpg",             alt: "Adidhi" },
+              /* duplicate for seamless loop */
+              { src: "https://wethink.co.in/handdy.png",             alt: "Handdy" },
+              { src: "https://wethink.co.in/ergos.jpg",              alt: "Ergos" },
+              { src: "https://wethink.co.in/salesgush.png",          alt: "SalesGush" },
+              { src: "https://wethink.co.in/fetchbig.png",           alt: "FetchBig" },
+              { src: "https://wethink.co.in/metal_pay.png",          alt: "Metal Pay" },
+              { src: "https://wethink.co.in/careercognizance.jpg",   alt: "Career Cognizance" },
+              { src: "https://wethink.co.in/adidhi.jpg",             alt: "Adidhi" },
+            ].map(({ src, alt }, i) => (
+              <div key={i} className="shrink-0 flex items-center justify-center px-10" style={{ minWidth: 160, height: 56 }}>
+                <img
+                  src={src}
+                  alt={alt}
+                  className="max-h-9 w-auto object-contain transition-all duration-300 hover:opacity-100"
+                  style={{ filter: "grayscale(1)", opacity: 0.45 }}
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ─── OUR PROCESS ─────────────────────────────────────────────── */}
       <section id="process" className="py-24 bg-background border-y border-border overflow-hidden">
-        <div className="max-w-7xl mx-auto px-5">
-          <div className="mb-16 text-center">
-            <p className="inline-block text-[11px] font-mono font-bold tracking-widest uppercase mb-4 px-3 py-1 rounded-full" style={{ backgroundColor: NAVY, color: YELLOW }}>Our Process</p>
-            <h2 className="font-display font-black tracking-tighter uppercase text-[clamp(2rem,5vw,3.5rem)] leading-none">
-              From Brief To Live<br />In 24 Hours.
-            </h2>
-          </div>
+        <div className="max-w-5xl mx-auto px-5">
 
-          <div className="relative">
-            <div className="hidden lg:block absolute top-10 left-0 right-0 h-px" style={{ background: `linear-gradient(90deg, transparent 0%, ${YELLOW} 20%, ${YELLOW} 80%, transparent 100%)`, opacity: 0.25 }} />
-            <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6 lg:gap-4">
-              {[
-                { title: "Requirement",     desc: "Share your brief, brand assets, and goals. A 15-min form or a quick call — we capture everything we need.", icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg> },
-                { title: "Figma Design",    desc: "Our designer builds the full page in Figma — layout, typography, copy hierarchy, and visual system.", icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><circle cx="8" cy="16" r="3"/><path d="M16 13a3 3 0 1 1 0 6 3 3 0 0 1 0-6z"/></svg> },
-                { title: "Framer / Webflow",desc: "The approved design is built live — fully responsive, interaction-ready, and optimised for conversion.", icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> },
-                { title: "Review",          desc: "You get a live preview link. Two revision rounds are included — we refine until it's exactly right.", icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg> },
-                { title: "Delivery",        desc: "Full handoff — live URL, Figma source files, and a short loom walkthrough. All within 24 hours.", icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> },
-              ].map(({ title, desc, icon }, i) => (
-                <div key={i} className="relative flex flex-col items-center text-center group">
-                  <div className="relative mb-5 z-10">
-                    <div className="w-20 h-20 rounded-full flex items-center justify-center transition-transform duration-300 group-hover:scale-110"
-                      style={{
-                        background: `radial-gradient(circle at 35% 35%, rgba(255,233,90,0.18) 0%, transparent 65%)`,
-                        border: `1px solid ${i === 4 ? YELLOW : "rgba(255,233,90,0.25)"}`,
-                        backgroundColor: i === 4 ? NAVY : "var(--card)",
-                      }}>
-                      <span style={{ color: i === 4 ? YELLOW : "var(--foreground)" }}>{icon}</span>
-                    </div>
-                    <div className="absolute -top-1 -right-1 w-5 h-5 rounded-full flex items-center justify-center text-[9px] font-black" style={{ backgroundColor: YELLOW, color: DARK }}>
-                      {i + 1}
-                    </div>
-                  </div>
-                  <h3 className="font-display font-black text-sm uppercase tracking-wider mb-2">{title}</h3>
-                  <p className="text-xs text-muted-foreground leading-relaxed max-w-[180px]">{desc}</p>
-                  {i < 4 && (
-                    <div className="lg:hidden mt-6 mb-2 text-muted-foreground opacity-30">
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="mt-16 flex flex-col sm:flex-row items-center justify-between gap-4 px-6 py-5 rounded-2xl border border-border bg-card">
+          {/* Header */}
+          <div className="mb-14 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
             <div>
-              <p className="font-display font-black text-base uppercase tracking-tight">Ready to start?</p>
+              <p className="inline-block text-[11px] font-mono font-bold tracking-widest uppercase mb-4 px-3 py-1 rounded-full" style={{ backgroundColor: NAVY, color: YELLOW }}>Our Process</p>
+              <h2 className="font-display font-black tracking-tighter uppercase leading-none text-foreground text-[clamp(2rem,5vw,3.5rem)]">
+                From Brief<br />To Live.
+              </h2>
+            </div>
+            <p className="text-muted-foreground text-sm max-w-[220px] leading-relaxed pb-1">
+              Five steps. One business day. Zero hand-holding required.
+            </p>
+          </div>
+
+          {/* Steps */}
+          <div className="divide-y divide-border">
+            {[
+              { title: "Requirement",      time: "Hour 0",      tag: "Brief",     icon: FileText, desc: "Share your brief, brand assets, and offer. A 15-min form or a quick call — we capture everything we need to start." },
+              { title: "Figma Design",     time: "Hours 1–8",   tag: "Design",    icon: PenTool,  desc: "Our designer builds the full page in Figma — layout, copy hierarchy, visual system, and conversion structure." },
+              { title: "Framer / Webflow", time: "Hours 8–18",  tag: "Dev",       icon: Code2,    desc: "The approved design goes live — fully responsive, interaction-ready, and engineered for performance." },
+              { title: "Review",           time: "Hours 18–22", tag: "Revisions", icon: Eye,      desc: "You get a live preview link. Two revision rounds included — we refine until it's exactly right." },
+              { title: "Delivery",         time: "Hour 24",     tag: "Done ✓",    icon: Send,     desc: "Full handoff — live URL, Figma source files, and a Loom walkthrough. All within 24 hours. Guaranteed.", highlight: true },
+            ].map(({ title, time, tag, icon: Icon, desc, highlight }, i) => (
+              <div key={i} className="group relative flex items-start gap-5 sm:gap-8 py-7 transition-colors duration-200 hover:bg-muted/40 -mx-5 px-5 rounded-xl">
+
+                {/* Step number */}
+                <div className="shrink-0 w-10 text-right pt-0.5">
+                  <span className="font-display font-black text-[1.6rem] leading-none tabular-nums"
+                    style={{ color: highlight ? YELLOW : "var(--border)", WebkitTextStroke: highlight ? "0" : "1px var(--border)" }}>
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                </div>
+
+                {/* Icon */}
+                <div className="shrink-0 w-9 h-9 rounded-lg flex items-center justify-center mt-0.5 border"
+                  style={{
+                    backgroundColor: highlight ? YELLOW : "var(--muted)",
+                    borderColor: highlight ? YELLOW : "var(--border)",
+                  }}>
+                  <Icon size={16} style={{ color: highlight ? DARK : "var(--muted-foreground)" }} />
+                </div>
+
+                {/* Yellow accent bar */}
+                <div className="shrink-0 w-0.5 self-stretch rounded-full mt-1"
+                  style={{ backgroundColor: highlight ? YELLOW : "var(--border)", opacity: highlight ? 1 : 0.5 }} />
+
+                {/* Content */}
+                <div className="flex-1 min-w-0">
+                  <div className="flex flex-wrap items-center gap-2 mb-2">
+                    <h3 className="font-display font-black text-base uppercase tracking-tight text-foreground">{title}</h3>
+                    <span className="text-[10px] font-mono font-bold uppercase tracking-widest px-2 py-0.5 rounded-full"
+                      style={{ backgroundColor: highlight ? YELLOW : "var(--muted)", color: highlight ? DARK : "var(--muted-foreground)" }}>
+                      {tag}
+                    </span>
+                  </div>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{desc}</p>
+                </div>
+
+                {/* Time stamp */}
+                <div className="shrink-0 hidden sm:block pt-0.5">
+                  <span className="text-[11px] font-mono font-bold tabular-nums"
+                    style={{ color: highlight ? YELLOW : "var(--muted-foreground)" }}>
+                    {time}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Bottom CTA */}
+          <div className="mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 px-6 py-5 rounded-2xl border border-border bg-card">
+            <div>
+              <p className="font-display font-black text-base uppercase tracking-tight text-foreground">Ready to start?</p>
               <p className="text-sm text-muted-foreground mt-0.5">Brief to delivery in one business day.</p>
             </div>
             <a href="https://wa.me/919853545441?text=Hi%20We%20Think!%20I%27m%20interested%20in%20getting%20a%20landing%20page%20designed%20for%20%E2%82%B99%2C999."
               target="_blank" rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-black text-sm text-[#080808] whitespace-nowrap transition-transform hover:scale-105"
-              style={{ backgroundColor: YELLOW, boxShadow: "0 4px 20px rgba(255,233,90,0.30)" }}>
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-black text-sm whitespace-nowrap transition-transform hover:scale-105"
+              style={{ backgroundColor: YELLOW, color: DARK, boxShadow: `0 4px 20px rgba(255,233,90,0.28)` }}>
               Start the Process <ArrowRight size={14} />
             </a>
           </div>
+
         </div>
       </section>
 
@@ -646,12 +682,12 @@ function HomePage() {
         <div className="max-w-7xl mx-auto px-5">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <div>
-              <p className="inline-block text-[11px] font-mono font-bold tracking-widest uppercase mb-4 px-3 py-1 rounded-full" style={{ backgroundColor: NAVY, color: YELLOW }}>Why We Think</p>
+              <p className="inline-block text-[11px] font-mono font-bold tracking-widest uppercase mb-4 px-3 py-1 rounded-full" style={{ backgroundColor: NAVY, color: YELLOW }}>Why WeThink</p>
               <h2 className="font-display font-black tracking-tight uppercase leading-none text-[clamp(2rem,5vw,3.5rem)] mb-6">
                 We're Not An<br />Agency. We're A<br />Machine.
               </h2>
               <p className="text-muted-foreground leading-relaxed mb-10 text-sm lg:text-base">
-                Traditional agencies take weeks and charge lakhs. We Think delivers a battle-tested, conversion-engineered page in one business day — at a fraction of the cost. No account managers, no fluff.
+                Traditional agencies take weeks and charge lakhs. WeThink delivers a battle-tested, conversion-engineered page in one business day — at a fraction of the cost. No account managers, no fluff.
               </p>
               <ul className="flex flex-col gap-4">
                 {[
@@ -696,27 +732,107 @@ function HomePage() {
               Results That Speak<br />For Themselves.
             </h2>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {caseStudies.map(({ client, category, result, detail, image, badge }, i) => (
-              <div key={i} className="group rounded-2xl border border-border overflow-hidden bg-card hover:-translate-y-1 transition-all duration-300">
-                <div className="relative h-60 overflow-hidden bg-muted">
-                  <img src={`https://images.unsplash.com/photo-${image}?w=720&h=420&fit=crop&auto=format`} alt={`${client} case study`} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                  <div className="absolute bottom-4 left-4">
-                    <span className="text-[11px] font-bold px-2.5 py-1 rounded-full text-[#080808]" style={{ backgroundColor: badge }}>{category}</span>
+          {(() => {
+            const [featured, ...rest] = caseStudies;
+            const LiveBadge = ({ url }: { url: string }) => (
+              <a href={url} target="_blank" rel="noopener noreferrer"
+                className="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold backdrop-blur-sm transition-opacity hover:opacity-80"
+                style={{ backgroundColor: "rgba(8,8,8,0.70)", color: "#fff", border: "1px solid rgba(255,255,255,0.12)" }}>
+                <span className="w-1.5 h-1.5 rounded-full bg-green-400" />
+                Live Site
+              </a>
+            );
+            return (
+              <div className="flex flex-col gap-6">
+
+                {/* ── Featured card ─────────────────────────────────── */}
+                <div className="group relative rounded-2xl border border-border overflow-hidden bg-card flex flex-col lg:flex-row hover:-translate-y-0.5 transition-all duration-300" style={{ minHeight: 360, boxShadow: "0 8px 40px rgba(0,0,0,0.08)" }}>
+                  {/* Screenshot — left 60% */}
+                  <div className="relative lg:w-[60%] shrink-0 p-4 lg:p-5 flex items-center" style={{ minHeight: 240 }}>
+                    <div className="relative w-full overflow-hidden rounded-xl border border-border">
+                      <img src={featured.localImage} alt={featured.client}
+                        className="w-full h-auto object-cover object-top group-hover:scale-105 transition-transform duration-700" />
+                    </div>
+                    <div className="absolute top-7 right-7"><LiveBadge url={featured.url} /></div>
+                  </div>
+
+                  {/* Case Study Content — right */}
+                  <div className="flex flex-col justify-between p-8 lg:p-10 gap-6">
+
+                    {/* Header */}
+                    <div>
+                      <div className="flex items-center gap-2 mb-4">
+                        <span className="text-[10px] font-mono font-bold px-2.5 py-1 rounded-full" style={{ backgroundColor: YELLOW, color: DARK }}>Case Study</span>
+                        <span className="text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full" style={{ backgroundColor: featured.badge, color: DARK }}>{featured.category}</span>
+                      </div>
+                      <h3 className="font-display font-black text-[clamp(1.6rem,2.8vw,2.4rem)] tracking-tight uppercase leading-none text-foreground">{featured.client}</h3>
+                      <p className="text-[11px] font-mono text-muted-foreground mt-1">{featured.tag}</p>
+                    </div>
+
+                    {/* Challenge + Solution */}
+                    <div className="flex flex-col gap-4">
+                      <div>
+                        <p className="text-[9px] font-mono font-black uppercase tracking-[0.18em] text-muted-foreground mb-1.5">The Challenge</p>
+                        <p className="text-sm text-foreground/80 leading-relaxed">Career Cognizance needed a web presence that could immediately communicate expertise, earn trust, and convert first-time visitors into booked consultations — without feeling generic.</p>
+                      </div>
+                      <div>
+                        <p className="text-[9px] font-mono font-black uppercase tracking-[0.18em] text-muted-foreground mb-1.5">What We Built</p>
+                        <p className="text-sm text-foreground/80 leading-relaxed">A Framer landing page with a sharp above-fold value prop, program highlights, social proof, and a callback CTA — structured to guide intent-driven visitors to act.</p>
+                      </div>
+                    </div>
+
+                    {/* Outcome stats */}
+                    <div className="grid grid-cols-3 gap-3">
+                      {[
+                        { val: "24hr", label: "Delivered In" },
+                        { val: "Framer", label: "Platform" },
+                        { val: "↑ 3×", label: "Lead Volume" },
+                      ].map(({ val, label }) => (
+                        <div key={label} className="rounded-xl p-3 border border-border bg-muted/50 text-center">
+                          <p className="font-display font-black text-lg leading-none text-foreground">{val}</p>
+                          <p className="text-[9px] font-mono text-muted-foreground mt-1 uppercase tracking-wider">{label}</p>
+                        </div>
+                      ))}
+                    </div>
+
+                    {/* CTA */}
+                    <a href={featured.url} target="_blank" rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 text-sm font-black transition-all hover:gap-3 w-fit"
+                      style={{ color: YELLOW }}>
+                      View Live Site <ArrowRight size={13} />
+                    </a>
                   </div>
                 </div>
-                <div className="p-6">
-                  <p className="text-[11px] font-mono text-muted-foreground mb-2 uppercase tracking-wider">{client}</p>
-                  <h3 className="font-display font-black text-[1.8rem] tracking-tighter uppercase leading-none mb-3">{result}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed mb-4">{detail}</p>
-                  <button className="inline-flex items-center gap-1.5 text-sm font-bold transition-all hover:gap-3" style={{ color: YELLOW }}>
-                    Read Full Case Study <ArrowRight size={13} />
-                  </button>
+
+                {/* ── Rest — 2×2 grid ───────────────────────────────── */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                  {rest.map(({ client, category, tag, detail, localImage, badge, url }, i) => (
+                    <div key={i} className="group rounded-2xl border border-border overflow-hidden bg-card hover:-translate-y-1 transition-all duration-300">
+                      <div className="relative overflow-hidden bg-muted" style={{ aspectRatio: "16/9" }}>
+                        <img src={localImage} alt={`${client} website`}
+                          className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+                        <div className="absolute top-2.5 right-2.5"><LiveBadge url={url} /></div>
+                        <div className="absolute bottom-2.5 left-2.5">
+                          <span className="text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full" style={{ backgroundColor: badge, color: DARK }}>{category}</span>
+                        </div>
+                      </div>
+                      <div className="p-4">
+                        <p className="font-display font-black text-base leading-tight text-foreground">{client}</p>
+                        <p className="text-[10px] font-mono text-muted-foreground mt-0.5 mb-3">{tag}</p>
+                        <a href={url} target="_blank" rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-xs font-bold transition-all hover:gap-2"
+                          style={{ color: YELLOW }}>
+                          View Live <ArrowRight size={11} />
+                        </a>
+                      </div>
+                    </div>
+                  ))}
                 </div>
+
               </div>
-            ))}
-          </div>
+            );
+          })()}
         </div>
       </section>
 
@@ -924,12 +1040,12 @@ function AboutPage() {
             : `radial-gradient(ellipse 55% 65% at 92% 8%, rgba(24,20,59,0.05) 0%, transparent 52%), radial-gradient(ellipse 40% 50% at 4% 75%, rgba(255,233,90,0.18) 0%, transparent 55%)`,
         }} />
         <div className="relative z-10 max-w-7xl mx-auto px-5">
-          <p className="inline-block text-[11px] font-mono font-bold tracking-widest uppercase mb-5 px-3 py-1 rounded-full" style={{ backgroundColor: NAVY, color: YELLOW }}>About We Think</p>
+          <p className="inline-block text-[11px] font-mono font-bold tracking-widest uppercase mb-5 px-3 py-1 rounded-full" style={{ backgroundColor: NAVY, color: YELLOW }}>About WeThink</p>
           <h1 className="font-display font-black tracking-tighter uppercase leading-none text-[clamp(2.6rem,7vw,5rem)] mb-6 max-w-3xl">
             We Design Pages<br />That Make People Buy.
           </h1>
           <p className="text-lg text-muted-foreground max-w-xl leading-relaxed mb-12">
-            A small, intensely focused team of designers and developers based in Bangalore. We built We Think because great products deserve pages that match their quality.
+            A small, intensely focused team of designers and developers based in Bangalore. We built WeThink because great products deserve pages that match their quality.
           </p>
           <div className="flex flex-wrap gap-10 border-t border-border pt-10">
             {[["500+","Pages Delivered"],["24hr","Avg. Turnaround"],["94%","Conversion Lift"],["₹9,999","Flat Rate"]].map(([val, label]) => (
@@ -951,7 +1067,7 @@ function AboutPage() {
               Born From Frustration<br />With Slow Agencies.
             </h2>
             <p className="text-muted-foreground leading-relaxed mb-4 text-sm">
-              We started We Think after watching too many promising products fail because their landing pages couldn't communicate the value. Founders were spending ₹2–5 lakhs on agency work, waiting 6–8 weeks, and still getting pages that didn't convert.
+              We started WeThink after watching too many promising products fail because their landing pages couldn't communicate the value. Founders were spending ₹2–5 lakhs on agency work, waiting 6–8 weeks, and still getting pages that didn't convert.
             </p>
             <p className="text-muted-foreground leading-relaxed mb-4 text-sm">
               We knew there was a better way. By building a tight, repeatable design system and pairing it with a rigorous brief process, we deliver conversion-optimised pages in 24 hours — at a price any founder can say yes to.
@@ -961,7 +1077,7 @@ function AboutPage() {
             </p>
           </div>
           <div className="relative rounded-2xl overflow-hidden border border-border bg-muted" style={{ height: "420px" }}>
-            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=700&h=480&fit=crop&crop=center&auto=format" alt="We Think team collaborating" className="w-full h-full object-cover" />
+            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=700&h=480&fit=crop&crop=center&auto=format" alt="WeThink team collaborating" className="w-full h-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
           </div>
         </div>
