@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { Analytics } from "@vercel/analytics/react";
 import grainBankThumb from "@/imports/Screenshot_2026-06-05_at_3.18.25_PM.png";
 import imgCareerCognizance from "@/imports/Career_Cognizance.png";
 import imgSomHealthcare from "@/imports/som_healthcare.png";
@@ -723,7 +724,7 @@ function HomePage() {
         </div>
       </section>
 
-      {/* ─── CASE STUDIES ────────────────────────────────────────────── */}
+      {/* ���── CASE STUDIES ────────────────────────────────────────────── */}
       <section id="case-studies" className="py-24 bg-background">
         <div className="max-w-7xl mx-auto px-5">
           <div className="mb-14">
@@ -836,7 +837,7 @@ function HomePage() {
         </div>
       </section>
 
-      {/* ─── VIDEO TESTIMONIALS ──────────────────────────────────────── */}
+      {/* ─── VIDEO TESTIMONIALS ──────────────────────────────���───────── */}
       <section className="py-24 bg-muted/40 border-y border-border">
         <div className="max-w-7xl mx-auto px-5">
           <div className="mb-14 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
@@ -1163,7 +1164,12 @@ const router = createBrowserRouter([
   },
 ]);
 
-/* ─── App entry ─────────────────────────────────────────────────── */
+/* ──�� App entry ─────────────────────────────────────────────────── */
 export default function App() {
-  return <RouterProvider router={router} />;
+  return (
+    <>
+      <RouterProvider router={router} />
+      <Analytics />
+    </>
+  );
 }
