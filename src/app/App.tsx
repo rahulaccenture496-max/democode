@@ -16,6 +16,7 @@ import {
   Menu, X, Zap,
   FileText, PenTool, Code2, Eye, Send,
 } from "lucide-react";
+import { Analytics } from "@vercel/analytics/react";
 
 /* ─── Constants ─────────────────────────────────────────────────── */
 const YELLOW = "#ffe95a";
@@ -1165,5 +1166,10 @@ const router = createBrowserRouter([
 
 /* ─── App entry ─────────────────────────────────────────────────── */
 export default function App() {
-  return <RouterProvider router={router} />;
+  return (
+    <>
+      <RouterProvider router={router} />
+      <Analytics />
+    </>
+  );
 }
