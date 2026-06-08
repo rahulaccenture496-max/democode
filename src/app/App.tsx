@@ -5,6 +5,7 @@ import imgSomHealthcare from "@/imports/som_healthcare.png";
 import imgHanddy from "@/imports/Screenshot_2026-06-05_at_11.56.53_PM.png";
 import imgMzxFitness from "@/imports/mzxfitness.png";
 import imgMetalPe from "@/imports/metalpe.png";
+import anithaAvatar from "@/imports/1763543064299.png";
 import {
   RouterProvider, createBrowserRouter, Outlet,
   Link, useNavigate, useLocation, useOutletContext,
@@ -16,6 +17,13 @@ import {
   Menu, X, Zap,
   FileText, PenTool, Code2, Eye, Send,
 } from "lucide-react";
+import { PrivacyPage } from "./components/PrivacyPage";
+import { TermsPage } from "./components/TermsPage";
+import { RefundPage } from "./components/RefundPage";
+import { AdminLogin } from "./components/admin/AdminLogin";
+import { AdminDashboard } from "./components/admin/AdminDashboard";
+import { AdminLeadManagement } from "./components/admin/AdminLeadManagement";
+import { LeadForm } from "./components/LeadForm";
 
 /* ─── Constants ─────────────────────────────────────────────────── */
 const YELLOW = "#ffe95a";
@@ -26,12 +34,12 @@ type ThemeCtx = { isDark: boolean; setIsDark: (v: boolean) => void };
 
 /* ─── Data ──────────────────────────────────────────────────────── */
 const services = [
-  { icon: Layout,    title: "Landing Page Design",    desc: "Pixel-perfect pages built to convert from the first fold — every element earns its place." },
-  { icon: Target,    title: "Conversion Strategy",    desc: "CRO principles baked into every headline, button, and layout decision we make." },
-  { icon: Smartphone,title: "Mobile-First Build",     desc: "Flawless on every screen, from 320px to 4K. No compromises on the experience." },
-  { icon: BarChart3, title: "Analytics Integration",  desc: "GA4, Hotjar, Meta Pixel — wired, verified, and ready the moment we hand over the files." },
-  { icon: Palette,   title: "Brand-Aligned Design",   desc: "We match your brand voice while amplifying your offer. No templates that look off-brand." },
-  { icon: Clock,     title: "24-Hour Delivery",        desc: "Live page in one business day. No waitlists, no follow-up emails, no delays." },
+  { image: "https://images.unsplash.com/photo-1586880244406-556ebe35f282?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=400", title: "Landing Page Design",    desc: "Pixel-perfect pages built to convert from the first fold — every element earns its place." },
+  { image: "https://images.unsplash.com/photo-1758873271740-f1fd6c6f1524?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=400", title: "Conversion Strategy",    desc: "CRO principles baked into every headline, button, and layout decision we make." },
+  { image: "https://images.unsplash.com/photo-1592890288564-76628a30a657?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=400", title: "Mobile-First Build",     desc: "Flawless on every screen, from 320px to 4K. No compromises on the experience." },
+  { image: "https://images.unsplash.com/photo-1542744173-05336fcc7ad4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=400", title: "Analytics Integration",  desc: "GA4, Hotjar, Meta Pixel — wired, verified, and ready the moment we hand over the files." },
+  { image: "https://images.unsplash.com/photo-1572044162444-ad60f128bdea?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=400", title: "Brand-Aligned Design",   desc: "We match your brand voice while amplifying your offer. No templates that look off-brand." },
+  { image: "https://images.unsplash.com/photo-1544006659-f0b21884ce1d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=400", title: "24-Hour Delivery",        desc: "Live page in one business day. No waitlists, no follow-up emails, no delays." },
 ];
 
 const caseStudies = [
@@ -45,13 +53,13 @@ const caseStudies = [
     url: "https://brown-path-975157.framer.app/",
   },
   {
-    client: "Som Healthcare",
-    category: "Healthcare",
-    tag: "Full Website · Multi-page",
-    detail: "End-to-end website for Som Healthcare — department listings, doctor profiles, appointment flow, and a patient-first design optimised for local search and trust.",
-    localImage: imgSomHealthcare,
-    badge: "#60a5fa",
-    url: "https://somhealthcare.in/",
+    client: "MetalPe",
+    category: "Fintech · B2B",
+    tag: "Product Landing Page",
+    detail: "Landing page for MetalPe's B2B gold & silver marketplace — live price tickers, app download CTA, and a supply-chain pitch built to convert precious metal traders.",
+    localImage: imgMetalPe,
+    badge: "#fbbf24",
+    url: "https://metalpe.vercel.app/",
   },
   {
     client: "Handdy",
@@ -72,24 +80,23 @@ const caseStudies = [
     url: "https://mzxfitness.vercel.app",
   },
   {
-    client: "MetalPe",
-    category: "Fintech · B2B",
-    tag: "Product Landing Page",
-    detail: "Landing page for MetalPe's B2B gold & silver marketplace — live price tickers, app download CTA, and a supply-chain pitch built to convert precious metal traders.",
-    localImage: imgMetalPe,
-    badge: "#fbbf24",
-    url: "https://metalpe.vercel.app/",
+    client: "Som Healthcare",
+    category: "Healthcare",
+    tag: "Full Website · Multi-page",
+    detail: "End-to-end website for Som Healthcare — department listings, doctor profiles, appointment flow, and a patient-first design optimised for local search and trust.",
+    localImage: imgSomHealthcare,
+    badge: "#60a5fa",
+    url: "https://somhealthcare.in/",
   },
 ];
 
 const testimonials = [
   {
-    type: "video" as const,
+    type: "youtube" as const,
+    youtubeId: "EpNFEjGEjYI",
     name: "Anitha",
     role: "Client, Career Cognizance",
-    avatar: "1573497019707-1c04de26e58c",
-    thumb: "1556742049-0cfed4f6a45d",
-    dur: "1:42",
+    localAvatar: anithaAvatar,
     quote: "We went from 1.2% to 6.8% conversion rate in the first week. The page WeThink built didn't just look great — it actually sold.",
   },
   {
@@ -115,6 +122,7 @@ const testimonials = [
 
 const faqs = [
   { q: "What exactly do I get for ₹9,999?",    a: "A complete, responsive landing page — design, copy structuring, development, and deployment-ready files — delivered within 24 hours of brief approval." },
+  { q: "How many pages will I get?",            a: "One landing page, plus About Us and Contact Us pages included — three pages total. Additional pages beyond these are available at a flat per-page rate." },
   { q: "Do I need to provide content?",         a: "A rough brief is enough. We handle copy structuring and layout. Existing brand guide or content helps, but is not required to get started." },
   { q: "How many revisions are included?",      a: "Two rounds of revisions are included in every order. Most clients approve after round one. Additional rounds are available at a flat per-round rate." },
   { q: "What platforms can you deploy to?",     a: "We deliver code compatible with Webflow, Framer, WordPress, Shopify, or any custom stack. We also handle Vercel and Netlify deployment setups on request." },
@@ -250,8 +258,8 @@ function Header(_: ThemeCtx) {
   return (
     <header className="fixed top-0 inset-x-0 z-50 border-b border-white/10" style={{ backgroundColor: "#1a1a1a" }}>
       <div className="max-w-7xl mx-auto px-5 h-16 flex items-center justify-between">
-        <Link to="/" className="font-display text-[1.6rem] font-black tracking-tight leading-none text-white">
-          We <span style={{ color: YELLOW }}>Think</span>
+        <Link to="/" className="font-display text-[1.6rem] font-black leading-none text-white" style={{ letterSpacing: 0 }}>
+          We<span style={{ color: YELLOW, marginLeft: '4px' }}>Think</span>
         </Link>
 
         <nav className="hidden md:flex items-center gap-8 text-sm font-medium">
@@ -265,9 +273,15 @@ function Header(_: ThemeCtx) {
         </nav>
 
         <div className="flex items-center gap-2">
-          <SectionLink id="cta" className="hidden md:inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-bold text-[#080808] transition-transform hover:scale-105" style={{ backgroundColor: YELLOW }}>
+          <button
+            onClick={() => {
+              const event = new CustomEvent('openLeadForm');
+              window.dispatchEvent(event);
+            }}
+            className="hidden md:inline-flex items-center gap-1.5 px-4 py-2 rounded-[12px] text-sm font-medium text-[#080808] cursor-pointer transition-all hover:scale-105 hover:brightness-110"
+            style={{ backgroundColor: YELLOW }}>
             Get Started <ArrowRight size={13} />
-          </SectionLink>
+          </button>
           <button className="md:hidden w-9 h-9 flex items-center justify-center text-white" onClick={() => setMenuOpen(!menuOpen)}>
             {menuOpen ? <X size={18} /> : <Menu size={18} />}
           </button>
@@ -281,9 +295,16 @@ function Header(_: ThemeCtx) {
             <SectionLink key={id} id={id} onClick={close} className="text-sm font-medium">{label}</SectionLink>
           ))}
           <Link to="/about" onClick={close} className="text-sm font-medium">About</Link>
-          <SectionLink id="cta" onClick={close} className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-bold text-[#080808] w-fit" style={{ backgroundColor: YELLOW }}>
+          <button
+            onClick={() => {
+              close();
+              const event = new CustomEvent('openLeadForm');
+              window.dispatchEvent(event);
+            }}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[12px] text-sm font-medium text-[#080808] w-fit cursor-pointer transition-all hover:scale-105 hover:brightness-110"
+            style={{ backgroundColor: YELLOW }}>
             Get Started <ArrowRight size={13} />
-          </SectionLink>
+          </button>
         </div>
       )}
     </header>
@@ -301,48 +322,148 @@ function Footer() {
   ] as const;
 
   return (
-    <footer className="border-t border-border bg-background py-14">
-      <div className="max-w-7xl mx-auto px-5">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-10 mb-10">
-          <div className="md:col-span-2">
-            <Link to="/" className="font-display text-[1.6rem] font-black tracking-tight leading-none block mb-3">
-              We <span style={{ color: YELLOW }}>Think</span>
+    <footer className="relative border-t border-border" style={{ backgroundColor: '#0a0a0a' }}>
+      {/* Decorative top border */}
+      <div className="absolute top-0 left-0 right-0 h-[1px]"
+        style={{ background: `linear-gradient(90deg, transparent, ${YELLOW} 20%, ${YELLOW} 80%, transparent)` }} />
+
+      <div className="relative max-w-7xl mx-auto px-5 pt-20 pb-8">
+
+        {/* Main footer content */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 mb-16">
+
+          {/* Brand section - larger */}
+          <div className="md:col-span-5">
+            <Link to="/" className="font-display text-[2rem] font-black leading-none block mb-5" style={{ letterSpacing: 0 }}>
+              <span style={{ color: '#ffffff' }}>We</span><span style={{ color: YELLOW, marginLeft: '4px' }}>Think</span>
             </Link>
-            <p className="text-sm text-muted-foreground max-w-xs leading-relaxed">
+            <p className="text-base text-muted-foreground max-w-sm leading-relaxed mb-6">
               High-conversion landing pages delivered in 24 hours. Built for founders, marketers, and brands who need results — fast.
             </p>
+
+            {/* CTA Button */}
+            <Link
+              to="/?form=open"
+              onClick={(e) => {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                setTimeout(() => {
+                  const event = new CustomEvent('openLeadForm');
+                  window.dispatchEvent(event);
+                }, 300);
+              }}
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-[12px] font-medium text-sm cursor-pointer transition-all hover:scale-105 hover:brightness-110"
+              style={{ backgroundColor: YELLOW, color: DARK, boxShadow: `0 4px 20px rgba(255,233,90,0.25)` }}>
+              Start Your Project <ArrowRight size={14} />
+            </Link>
+
+            {/* Social links */}
+            <div className="flex items-center gap-3 mt-8">
+              <p className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground">Follow Us</p>
+              <div className="flex gap-2">
+                {[
+                  { name: 'Twitter', icon: 'M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z' },
+                  { name: 'LinkedIn', icon: 'M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z' },
+                  { name: 'Instagram', icon: 'M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z' },
+                ].map(({ name, icon }) => (
+                  <a key={name} href="#"
+                    className="w-9 h-9 rounded-full flex items-center justify-center border border-border hover:border-[#ffe95a] bg-card transition-all hover:scale-110"
+                    title={name}>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" className="text-muted-foreground">
+                      <path d={icon} />
+                    </svg>
+                  </a>
+                ))}
+              </div>
+            </div>
           </div>
 
-          <div>
-            <p className="font-bold text-sm mb-4 uppercase tracking-wider font-mono text-[11px]">Quick Links</p>
-            <ul className="flex flex-col gap-2.5 text-sm text-muted-foreground">
-              {sectionLinks.map(([label, id]) => (
-                <li key={id}>
-                  <SectionLink id={id} className="hover:text-foreground transition-colors">{label}</SectionLink>
+          {/* Links sections */}
+          <div className="md:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8">
+            {/* Quick Links */}
+            <div>
+              <p className="font-black text-sm mb-5 uppercase tracking-wider" style={{ color: YELLOW }}>Quick Links</p>
+              <ul className="flex flex-col gap-3 text-sm">
+                {sectionLinks.map(([label, id]) => (
+                  <li key={id}>
+                    <SectionLink id={id} className="text-muted-foreground hover:text-foreground transition-colors inline-flex items-center gap-1 group">
+                      <span className="w-1 h-1 rounded-full bg-muted-foreground group-hover:bg-[#ffe95a] transition-colors" />
+                      {label}
+                    </SectionLink>
+                  </li>
+                ))}
+                <li>
+                  <Link to="/about" className="text-muted-foreground hover:text-foreground transition-colors inline-flex items-center gap-1 group">
+                    <span className="w-1 h-1 rounded-full bg-muted-foreground group-hover:bg-[#ffe95a] transition-colors" />
+                    About Us
+                  </Link>
                 </li>
-              ))}
-              <li>
-                <Link to="/about" className="hover:text-foreground transition-colors">About Us</Link>
-              </li>
-            </ul>
-          </div>
+              </ul>
+            </div>
 
-          <div>
-            <p className="font-bold text-sm mb-4 uppercase tracking-wider font-mono text-[11px]">Contact</p>
-            <ul className="flex flex-col gap-2.5 text-sm text-muted-foreground">
-              {["hello@wethink.in", "Twitter / X", "LinkedIn", "Instagram"].map(l => (
-                <li key={l}><a href="#" className="hover:text-foreground transition-colors">{l}</a></li>
-              ))}
-            </ul>
+            {/* Contact */}
+            <div>
+              <p className="font-black text-sm mb-5 uppercase tracking-wider" style={{ color: YELLOW }}>Contact</p>
+              <ul className="flex flex-col gap-3 text-sm">
+                <li>
+                  <a href="mailto:hello@wethink.in" className="text-muted-foreground hover:text-foreground transition-colors">
+                    hello@wethink.in
+                  </a>
+                </li>
+                <li>
+                  <a href="https://wa.me/919853545441" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground transition-colors">
+                    +91 98535 45441
+                  </a>
+                </li>
+                <li className="text-muted-foreground pt-2">
+                  Bangalore, India
+                </li>
+              </ul>
+            </div>
+
+            {/* Legal */}
+            <div>
+              <p className="font-black text-sm mb-5 uppercase tracking-wider" style={{ color: YELLOW }}>Legal</p>
+              <ul className="flex flex-col gap-3 text-sm">
+                <li>
+                  <Link to="/privacy" className="text-muted-foreground hover:text-foreground transition-colors inline-flex items-center gap-1 group">
+                    <span className="w-1 h-1 rounded-full bg-muted-foreground group-hover:bg-[#ffe95a] transition-colors" />
+                    Privacy Policy
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/terms" className="text-muted-foreground hover:text-foreground transition-colors inline-flex items-center gap-1 group">
+                    <span className="w-1 h-1 rounded-full bg-muted-foreground group-hover:bg-[#ffe95a] transition-colors" />
+                    Terms of Service
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/refund" className="text-muted-foreground hover:text-foreground transition-colors inline-flex items-center gap-1 group">
+                    <span className="w-1 h-1 rounded-full bg-muted-foreground group-hover:bg-[#ffe95a] transition-colors" />
+                    Refund Policy
+                  </Link>
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
 
-        <div className="pt-6 border-t border-border flex flex-col md:flex-row items-center justify-between gap-4 text-[11px] text-muted-foreground font-mono">
-          <p>© 2026 WeThink. All rights reserved.</p>
-          <div className="flex gap-6">
-            {["Privacy", "Terms", "Refund Policy"].map(l => (
-              <a key={l} href="#" className="hover:text-foreground transition-colors">{l}</a>
-            ))}
+        {/* Bottom bar */}
+        <div className="pt-8 border-t border-border/50 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="text-[11px] text-muted-foreground font-mono">
+            © 2026 WeThink. All rights reserved.
+          </p>
+          <div className="flex items-center gap-4">
+            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[10px] font-bold"
+              style={{ backgroundColor: 'rgba(255,233,90,0.1)', border: '1px solid rgba(255,233,90,0.2)', color: YELLOW }}>
+              <Clock size={10} />
+              24-Hour Delivery
+            </div>
+            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[10px] font-bold"
+              style={{ backgroundColor: 'rgba(255,233,90,0.1)', border: '1px solid rgba(255,233,90,0.2)', color: YELLOW }}>
+              <Award size={10} />
+              500+ Pages Delivered
+            </div>
           </div>
         </div>
       </div>
@@ -353,10 +474,17 @@ function Footer() {
 /* ─── Root layout ───────────────────────────────────────────────── */
 function Root() {
   const [isDark, setIsDark] = useState(false);
+  const [showLeadForm, setShowLeadForm] = useState(false);
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", isDark);
   }, [isDark]);
+
+  useEffect(() => {
+    const handleOpenForm = () => setShowLeadForm(true);
+    window.addEventListener('openLeadForm', handleOpenForm);
+    return () => window.removeEventListener('openLeadForm', handleOpenForm);
+  }, []);
 
   return (
     <div className="min-h-screen bg-background text-foreground font-sans overflow-x-hidden">
@@ -413,6 +541,7 @@ function Root() {
       <Header isDark={isDark} setIsDark={setIsDark} />
       <Outlet context={{ isDark, setIsDark } satisfies ThemeCtx} />
       <Footer />
+      <LeadForm isOpen={showLeadForm} onClose={() => setShowLeadForm(false)} />
     </div>
   );
 }
@@ -450,34 +579,21 @@ function HomePage() {
               Guaranteed.
             </h1>
 
-            <p className="fade-up-d2 text-base lg:text-lg max-w-md mb-8 leading-relaxed" style={{ color: "rgba(255,255,255,0.50)" }}>
+            <p className="fade-up-d2 text-base lg:text-lg max-w-md mb-10 leading-relaxed" style={{ color: "rgba(255,255,255,0.50)" }}>
               WeThink builds high-conversion landing pages that turn visitors into customers — fast, focused, and engineered around your offer.
             </p>
 
-            <div className="fade-up-d2 mb-8">
-              <div className="inline-flex overflow-hidden rounded-xl" style={{ border: "1px solid rgba(255,255,255,0.10)" }}>
-                {/* Left — discount stamp */}
-                <div className="flex flex-col items-center justify-center px-5 py-3.5 shrink-0" style={{ backgroundColor: YELLOW }}>
-                  <span className="font-display font-black text-[2rem] leading-none" style={{ color: DARK }}>67%</span>
-                  <span className="text-[9px] font-black uppercase tracking-[0.15em]" style={{ color: DARK }}>OFF</span>
-                </div>
-                {/* Right — price detail */}
-                <div className="flex flex-col justify-center px-5 py-3.5" style={{ backgroundColor: "rgba(255,255,255,0.05)" }}>
-                  <p className="text-[9px] font-mono uppercase tracking-widest mb-1.5" style={{ color: "rgba(255,255,255,0.38)" }}>Limited Time Offer</p>
-                  <p className="font-display font-black text-[1.6rem] leading-none text-white">₹9,999</p>
-                  <div className="flex items-center gap-2 mt-1.5">
-                    <span className="text-[11px] font-mono line-through" style={{ color: "rgba(255,255,255,0.32)" }}>₹29,999</span>
-                    <span className="text-[10px] font-mono font-bold text-green-400">Save ₹20,000</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
             <div className="fade-up-d3 flex flex-wrap gap-3 mb-10">
-              <SectionLink id="cta" className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-black text-[#080808] text-sm transition-all hover:scale-105 hover:brightness-110" style={{ backgroundColor: YELLOW, boxShadow: "0 4px 32px rgba(255,233,90,0.45)" }}>
+              <button
+                onClick={() => {
+                  const event = new CustomEvent('openLeadForm');
+                  window.dispatchEvent(event);
+                }}
+                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-[12px] font-medium text-[#080808] text-sm cursor-pointer transition-all hover:scale-105 hover:brightness-110"
+                style={{ backgroundColor: YELLOW, boxShadow: "0 4px 32px rgba(255,233,90,0.45)" }}>
                 Start My Page Now <ArrowRight size={15} />
-              </SectionLink>
-              <SectionLink id="case-studies" className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-bold text-sm transition-colors text-white" style={{ border: "1px solid rgba(255,255,255,0.18)", backgroundColor: "rgba(255,255,255,0.05)" }}>
+              </button>
+              <SectionLink id="case-studies" className="inline-flex items-center gap-2 px-7 py-3.5 rounded-[12px] font-medium text-sm cursor-pointer transition-all hover:scale-105 hover:bg-white/10 text-white" style={{ border: "1px solid rgba(255,255,255,0.18)", backgroundColor: "rgba(255,255,255,0.05)" }}>
                 See Our Work
               </SectionLink>
             </div>
@@ -589,7 +705,7 @@ function HomePage() {
               { title: "Figma Design",     time: "Hours 1–8",   tag: "Design",    icon: PenTool,  desc: "Our designer builds the full page in Figma — layout, copy hierarchy, visual system, and conversion structure." },
               { title: "Framer / Webflow", time: "Hours 8–18",  tag: "Dev",       icon: Code2,    desc: "The approved design goes live — fully responsive, interaction-ready, and engineered for performance." },
               { title: "Review",           time: "Hours 18–22", tag: "Revisions", icon: Eye,      desc: "You get a live preview link. Two revision rounds included — we refine until it's exactly right." },
-              { title: "Delivery",         time: "Hour 24",     tag: "Done ✓",    icon: Send,     desc: "Full handoff — live URL, Figma source files, and a Loom walkthrough. All within 24 hours. Guaranteed.", highlight: true },
+              { title: "Delivery",         time: "Hour 24",     tag: "Done ✓",    icon: Send,     desc: "Full handoff — live URL, Figma source files, and a Loom walkthrough. One landing page with About Us/Contact Us included. All within 24 hours. Guaranteed.", highlight: true },
             ].map(({ title, time, tag, icon: Icon, desc, highlight }, i) => (
               <div key={i} className="group relative flex items-start gap-5 sm:gap-8 py-7 transition-colors duration-200 hover:bg-muted/40 -mx-5 px-5 rounded-xl">
 
@@ -643,12 +759,15 @@ function HomePage() {
               <p className="font-display font-black text-base uppercase tracking-tight text-foreground">Ready to start?</p>
               <p className="text-sm text-muted-foreground mt-0.5">Brief to delivery in one business day.</p>
             </div>
-            <a href="https://wa.me/919853545441?text=Hi%20We%20Think!%20I%27m%20interested%20in%20getting%20a%20landing%20page%20designed%20for%20%E2%82%B99%2C999."
-              target="_blank" rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-black text-sm whitespace-nowrap transition-transform hover:scale-105"
+            <button
+              onClick={() => {
+                const event = new CustomEvent('openLeadForm');
+                window.dispatchEvent(event);
+              }}
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-[12px] font-medium text-sm whitespace-nowrap cursor-pointer transition-all hover:scale-105 hover:brightness-110"
               style={{ backgroundColor: YELLOW, color: DARK, boxShadow: `0 4px 20px rgba(255,233,90,0.28)` }}>
               Start the Process <ArrowRight size={14} />
-            </a>
+            </button>
           </div>
 
         </div>
@@ -664,13 +783,20 @@ function HomePage() {
             </h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {services.map(({ icon: Icon, title, desc }, i) => (
-              <div key={i} className="group p-6 rounded-2xl border border-border bg-card hover:border-[#ffe95a]/60 hover:-translate-y-1 transition-all duration-300">
-                <div className="w-11 h-11 rounded-xl flex items-center justify-center mb-5 text-[#080808] flex-shrink-0" style={{ backgroundColor: YELLOW }}>
-                  <Icon size={20} strokeWidth={2} />
+            {services.map(({ image, title, desc }, i) => (
+              <div key={i} className="group rounded-2xl border border-border bg-card hover:border-[#ffe95a]/60 hover:-translate-y-1 transition-all duration-300 overflow-hidden">
+                <div className="relative h-48 overflow-hidden bg-muted">
+                  <img
+                    src={image}
+                    alt={title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
                 </div>
-                <h3 className="font-display font-black text-lg tracking-tight mb-2 uppercase">{title}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">{desc}</p>
+                <div className="p-6">
+                  <h3 className="font-display font-black text-lg tracking-tight mb-2 uppercase">{title}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{desc}</p>
+                </div>
               </div>
             ))}
           </div>
@@ -743,6 +869,7 @@ function HomePage() {
               </a>
             );
             return (
+              <>
               <div className="flex flex-col gap-6">
 
                 {/* ── Featured card ─────────────────────────────────── */}
@@ -797,8 +924,7 @@ function HomePage() {
 
                     {/* CTA */}
                     <a href={featured.url} target="_blank" rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 text-sm font-black transition-all hover:gap-3 w-fit"
-                      style={{ color: YELLOW }}>
+                      className="inline-flex items-center gap-2 text-sm font-black transition-all hover:gap-3 w-fit text-foreground hover:text-[#ffe95a]">
                       View Live Site <ArrowRight size={13} />
                     </a>
                   </div>
@@ -821,8 +947,7 @@ function HomePage() {
                         <p className="font-display font-black text-base leading-tight text-foreground">{client}</p>
                         <p className="text-[10px] font-mono text-muted-foreground mt-0.5 mb-3">{tag}</p>
                         <a href={url} target="_blank" rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-xs font-bold transition-all hover:gap-2"
-                          style={{ color: YELLOW }}>
+                          className="inline-flex items-center gap-1 text-xs font-bold transition-all hover:gap-2 text-foreground hover:text-[#ffe95a]">
                           View Live <ArrowRight size={11} />
                         </a>
                       </div>
@@ -831,6 +956,24 @@ function HomePage() {
                 </div>
 
               </div>
+
+              {/* ── Get Started CTA ───────────────────────────────────── */}
+              <div className="mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 px-6 py-6 rounded-2xl border border-border bg-card">
+                <div>
+                  <p className="font-display font-black text-lg tracking-tight text-foreground">Ready to see your brand here?</p>
+                  <p className="text-sm text-muted-foreground mt-0.5">Your landing page, delivered in 24 hours.</p>
+                </div>
+                <button
+                  onClick={() => {
+                    const event = new CustomEvent('openLeadForm');
+                    window.dispatchEvent(event);
+                  }}
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-[12px] font-medium text-sm whitespace-nowrap cursor-pointer transition-all hover:scale-105 hover:brightness-110"
+                  style={{ backgroundColor: YELLOW, color: DARK, boxShadow: `0 4px 20px rgba(255,233,90,0.28)` }}>
+                  Get Started <ArrowRight size={14} />
+                </button>
+              </div>
+              </>
             );
           })()}
         </div>
@@ -846,9 +989,9 @@ function HomePage() {
             </div>
             <div className="flex items-center gap-3 pb-1">
               <div className="flex -space-x-2">
-                {["1494790108377-be9c29b29330", "1507003211169-0a1dd7228f2d", "1438761681033-6461ffad8d80"].map((id, i) => (
-                  <img key={i} src={`https://images.unsplash.com/photo-${id}?w=48&h=48&fit=crop&auto=format`} alt="Client" className="w-9 h-9 rounded-full object-cover bg-muted border-2 border-background" />
-                ))}
+                <img src={anithaAvatar} alt="Client" className="w-9 h-9 rounded-full object-cover bg-muted border-2 border-background" />
+                <img src="https://images.unsplash.com/photo-1583071299210-c6c113f4ac91?w=48&h=48&fit=crop&crop=face&auto=format" alt="Client" className="w-9 h-9 rounded-full object-cover bg-muted border-2 border-background" />
+                <img src="https://images.unsplash.com/photo-1589386417686-0d34b5903d23?w=48&h=48&fit=crop&crop=face&auto=format" alt="Client" className="w-9 h-9 rounded-full object-cover bg-muted border-2 border-background" />
               </div>
               <div>
                 <div className="text-[11px] tracking-widest leading-none mb-1" style={{ color: YELLOW }}>★★★★★</div>
@@ -930,7 +1073,7 @@ function HomePage() {
                   </p>
                   <div className="flex items-center gap-3 pt-3 border-t border-border">
                     <img
-                      src={`https://images.unsplash.com/photo-${t.avatar}?w=56&h=56&fit=crop&crop=face&auto=format`}
+                      src={"localAvatar" in t && t.localAvatar ? t.localAvatar : `https://images.unsplash.com/photo-${t.avatar}?w=56&h=56&fit=crop&crop=face&auto=format`}
                       alt={t.name}
                       className="w-10 h-10 rounded-full object-cover bg-muted border border-border shrink-0"
                     />
@@ -973,12 +1116,17 @@ function HomePage() {
             Stop losing leads to a mediocre page. One brief, one day, one page that actually converts.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
-            <a href="https://wa.me/919853545441?text=Hi%20We%20Think!%20I%27m%20interested%20in%20getting%20a%20landing%20page%20designed%20for%20%E2%82%B99%2C999." target="_blank" rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-8 py-4 rounded-full font-black text-lg text-[#080808] transition-transform hover:scale-105" style={{ backgroundColor: YELLOW }}>
+            <button
+              onClick={() => {
+                const event = new CustomEvent('openLeadForm');
+                window.dispatchEvent(event);
+              }}
+              className="inline-flex items-center gap-2 px-8 py-4 rounded-[12px] font-medium text-lg text-[#080808] cursor-pointer transition-all hover:scale-105 hover:brightness-110"
+              style={{ backgroundColor: YELLOW }}>
               Order Now — ₹9,999 <ArrowRight size={17} />
-            </a>
+            </button>
             <a href="https://wa.me/919853545441?text=Hi%20We%20Think!%20I%27m%20interested%20in%20getting%20a%20landing%20page%20designed%20for%20%E2%82%B99%2C999." target="_blank" rel="noopener noreferrer"
-              className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full font-bold text-base text-white transition-all hover:scale-105" style={{ backgroundColor: "#25D366", boxShadow: "0 4px 24px rgba(37,211,102,0.35)" }}>
+              className="inline-flex items-center gap-2.5 px-8 py-4 rounded-[12px] font-medium text-base text-white cursor-pointer transition-all hover:scale-105 hover:brightness-110" style={{ backgroundColor: "#25D366", boxShadow: "0 4px 24px rgba(37,211,102,0.35)" }}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
               Chat on WhatsApp
             </a>
@@ -1018,15 +1166,47 @@ function AboutPage() {
   const { isDark } = useOutletContext<ThemeCtx>();
 
   const team = [
-    { name: "Arjun Sharma", role: "Founder & Creative Director", img: "1519085360753-af0119f7cbe7", bio: "10+ years in brand and digital design. Obsessed with the gap between beautiful design and real conversion." },
-    { name: "Priya Nair",   role: "Lead UX Designer",            img: "1573496359142-b8d87734a5a2", bio: "Ex-Zomato. Specialises in above-the-fold clarity and mobile-first conversion patterns that actually work." },
-    { name: "Karan Mehta",  role: "Development Lead",            img: "1560250097-0b93528c311a",   bio: "Framer and Webflow expert. Turns Figma files into pixel-perfect, production-ready pages in hours." },
+    {
+      name: "Robin Sharma",
+      role: "Founder & Creative Director",
+      img: "https://images.unsplash.com/photo-1766763845459-08a5a630da65?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=400",
+      bio: "10+ years in brand and digital design. Obsessed with the gap between beautiful design and real conversion.",
+      expertise: ["Strategy", "Design", "CRO"]
+    },
+    {
+      name: "Priya Nair",
+      role: "Lead UX Designer",
+      img: "https://images.unsplash.com/photo-1758600587815-b654d1405e83?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=400",
+      bio: "Ex-Zomato. Specialises in above-the-fold clarity and mobile-first conversion patterns that actually work.",
+      expertise: ["UX Design", "User Research", "Prototyping"]
+    },
+    {
+      name: "Karan Mehta",
+      role: "Development Lead",
+      img: "https://images.unsplash.com/photo-1774437676976-655ad890b6ff?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=400",
+      bio: "Framer and Webflow expert. Turns Figma files into pixel-perfect, production-ready pages in hours.",
+      expertise: ["Framer", "Webflow", "React"]
+    },
+    {
+      name: "Ananya Singh",
+      role: "Conversion Strategist",
+      img: "https://images.unsplash.com/photo-1739785248579-cd43cdaac06b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=400",
+      bio: "Data-driven copywriter and CRO specialist. Every word is tested, every button placement is intentional.",
+      expertise: ["Copywriting", "A/B Testing", "Analytics"]
+    },
+    {
+      name: "Vikram Patel",
+      role: "Brand Designer",
+      img: "https://images.unsplash.com/photo-1766763845692-908815fbabd3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=400",
+      bio: "Visual identity expert. Creates brand systems that feel distinctive without sacrificing conversion performance.",
+      expertise: ["Branding", "Visual Design", "Design Systems"]
+    },
   ];
 
   const values = [
-    { title: "Speed Without Shortcuts", desc: "24-hour delivery is a constraint, not an excuse. We've built a system that produces great work fast — not rushed work.", emoji: "⚡" },
-    { title: "Conversion First",        desc: "Every layout decision is measured against one question: will this make more people click? Beauty is secondary.",           emoji: "🎯" },
-    { title: "Total Transparency",      desc: "You see the Figma file before we build. You see the preview before we deliver. No surprises, no scope creep.",           emoji: "🔍" },
+    { title: "Speed Without Shortcuts", desc: "24-hour delivery is a constraint, not an excuse. We've built a system that produces great work fast — not rushed work.", image: "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=400" },
+    { title: "Conversion First",        desc: "Every layout decision is measured against one question: will this make more people click? Beauty is secondary.",           image: "https://images.unsplash.com/photo-1758691737584-a8f17fb34475?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=400" },
+    { title: "Total Transparency",      desc: "You see the Figma file before we build. You see the preview before we deliver. No surprises, no scope creep.",           image: "https://images.unsplash.com/photo-1517048676732-d65bc937f952?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=400" },
   ];
 
   return (
@@ -1091,11 +1271,20 @@ function AboutPage() {
             <h2 className="font-display font-black tracking-tighter uppercase leading-none text-[clamp(1.8rem,4vw,2.8rem)]">What We Stand For.</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {values.map(({ title, desc, emoji }, i) => (
-              <div key={i} className="p-7 rounded-2xl border border-border bg-card hover:border-[#ffe95a]/40 transition-colors duration-300">
-                <div className="text-3xl mb-5">{emoji}</div>
-                <h3 className="font-display font-black text-base uppercase tracking-tight mb-3">{title}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">{desc}</p>
+            {values.map(({ title, desc, image }, i) => (
+              <div key={i} className="group rounded-2xl border border-border bg-card hover:border-[#ffe95a]/40 transition-all duration-300 overflow-hidden">
+                <div className="relative h-48 overflow-hidden bg-muted">
+                  <img
+                    src={image}
+                    alt={title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
+                </div>
+                <div className="p-6">
+                  <h3 className="font-display font-black text-base uppercase tracking-tight mb-3">{title}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{desc}</p>
+                </div>
               </div>
             ))}
           </div>
@@ -1111,16 +1300,39 @@ function AboutPage() {
               Small Team.<br />Serious Craft.
             </h2>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {team.map(({ name, role, img, bio }, i) => (
-              <div key={i} className="rounded-2xl border border-border bg-card overflow-hidden group">
-                <div className="h-64 overflow-hidden bg-muted">
-                  <img src={`https://images.unsplash.com/photo-${img}?w=420&h=320&fit=crop&crop=faces,top&auto=format`} alt={name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5">
+            {team.map(({ name, role, img, bio, expertise }, i) => (
+              <div key={i} className="group relative rounded-2xl border border-border bg-card overflow-hidden hover:border-[#ffe95a]/60 hover:-translate-y-1 transition-all duration-300">
+                {/* Photo */}
+                <div className="relative h-80 overflow-hidden bg-muted">
+                  <img
+                    src={img}
+                    alt={name}
+                    className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+
+                  {/* Hover overlay with bio */}
+                  <div className="absolute inset-x-0 bottom-0 p-5 text-white transform translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                    <p className="text-xs leading-relaxed">{bio}</p>
+                  </div>
                 </div>
+
+                {/* Info */}
                 <div className="p-5">
-                  <p className="font-display font-black text-base uppercase tracking-tight leading-tight">{name}</p>
-                  <p className="text-[11px] font-mono uppercase tracking-wider mt-1 mb-3" style={{ color: YELLOW }}>{role}</p>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{bio}</p>
+                  <h3 className="font-display font-black text-base uppercase tracking-tight leading-tight mb-1">{name}</h3>
+                  <p className="text-[10px] font-bold uppercase tracking-wider mb-3" style={{ color: YELLOW }}>{role}</p>
+
+                  {/* Expertise tags */}
+                  <div className="flex flex-wrap gap-1.5">
+                    {expertise.map((skill, idx) => (
+                      <span
+                        key={idx}
+                        className="text-[9px] font-bold px-2 py-1 rounded-full bg-muted text-muted-foreground uppercase tracking-wider">
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </div>
             ))}
@@ -1136,12 +1348,19 @@ function AboutPage() {
           </h2>
           <p className="text-muted-foreground mb-8 leading-relaxed text-sm">Tell us about your product. A conversion-ready page, live in 24 hours.</p>
           <div className="flex flex-wrap justify-center gap-3">
-            <a href="https://wa.me/919853545441?text=Hi%20We%20Think!%20I%27m%20interested%20in%20getting%20a%20landing%20page%20for%20%E2%82%B99%2C999." target="_blank" rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-black text-[#080808] text-sm hover:scale-105 transition-transform"
+            <Link
+              to="/"
+              onClick={() => {
+                setTimeout(() => {
+                  const event = new CustomEvent('openLeadForm');
+                  window.dispatchEvent(event);
+                }, 300);
+              }}
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-[12px] font-medium text-[#080808] text-sm cursor-pointer transition-all hover:scale-105 hover:brightness-110"
               style={{ backgroundColor: YELLOW, boxShadow: "0 4px 24px rgba(255,233,90,0.28)" }}>
               Get Started — ₹9,999 <ArrowRight size={15} />
-            </a>
-            <Link to="/" className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-bold text-sm border border-border hover:bg-muted transition-colors">
+            </Link>
+            <Link to="/" className="inline-flex items-center gap-2 px-7 py-3.5 rounded-[12px] font-medium text-sm border border-border cursor-pointer transition-all hover:scale-105 hover:bg-muted">
               ← Back to Home
             </Link>
           </div>
@@ -1159,6 +1378,17 @@ const router = createBrowserRouter([
     children: [
       { index: true, Component: HomePage },
       { path: "about", Component: AboutPage },
+      { path: "privacy", Component: PrivacyPage },
+      { path: "terms", Component: TermsPage },
+      { path: "refund", Component: RefundPage },
+    ],
+  },
+  {
+    path: "/admin",
+    children: [
+      { path: "login", Component: AdminLogin },
+      { path: "dashboard", Component: AdminDashboard },
+      { path: "leads", Component: AdminLeadManagement },
     ],
   },
 ]);
